@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { Brand } from "./brand";
 
 const links = [
   { href: "#travel-options", label: "Travel options" },
@@ -29,7 +29,17 @@ export function Header() {
       if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); }
     }}>
       <div className="header-inner container">
-        <Brand light={!solid} />
+        <a href="#home" className="brand header-brand" aria-label="SA Family Travel home">
+          <Image
+            src="/images/saft-logo-reference.png"
+            alt=""
+            width={1403}
+            height={680}
+            sizes="(max-width: 650px) 132px, 166px"
+            loading="eager"
+            className="brand-icon"
+          />
+        </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>

@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond/semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond/semibold-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --paper: #ffffff;
   --cream: #f8f5ef;
@@ -9,8 +31,9 @@
   --rust: #a14b32;
   --rust-dark: #7f3824;
   --line: #dedbd2;
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  --sans: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --serif-weight: 600;
+  --sans: "Instrument Sans", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -29,9 +52,9 @@ button { color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 section { scroll-margin-top: 18px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+h1, h2, h3 { font-family: var(--serif); font-weight: var(--serif-weight); }
 h2 { font-size: clamp(34px, 3.3vw, 50px); line-height: 1.16; letter-spacing: -.035em; }
-h2 em { color: var(--rust); font-weight: 400; }
+h2 em { color: var(--rust); }
 .container { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
 .section { padding-block: 105px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--rust); font-size: 10px; font-weight: 650; line-height: 1.6; letter-spacing: .19em; text-transform: uppercase; }
@@ -58,6 +81,15 @@ h2 em { color: var(--rust); font-weight: 400; }
 .brand-name .brand-dot { color: var(--rust); }
 .brand-caption { display: block; margin-top: 6px; font-size: 7px; font-weight: 600; letter-spacing: .18em; }
 .brand-icon { object-fit: contain; width: 52px; height: 48px; }
+.header-brand { width: 166px; aspect-ratio: 1403 / 600; }
+/* The image and its alpha mask share the original dimensions and crop. */
+.header-brand .brand-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12.5%;
+  mask: url("/images/saft-logo-mask.png") center 12.5% / 100% auto no-repeat;
+}
 .desktop-nav { display: flex; align-items: center; gap: 27px; }
 .desktop-nav a { font-size: 11px; transition: color .2s; }
 .desktop-nav a:hover { color: var(--rust); }
@@ -260,7 +292,7 @@ h2 em { color: var(--rust); font-weight: 400; }
 .footer-brand > p { font-size: 11px; line-height: 1.9; margin-block: 22px; }
 .social-link { display: inline-flex; gap: 10px; align-items: center; font-size: 10px; }
 .social-link:hover { color: #e4bc9f; }
-.footer-grid h2.eyebrow { font-family: var(--sans); font-size: 9px; color: #dfd1bb; letter-spacing: .13em; margin-bottom: 22px; }
+.footer-grid h2.eyebrow { font-family: var(--sans); font-size: 9px; font-weight: 400; color: #dfd1bb; letter-spacing: .13em; margin-bottom: 22px; }
 .footer-links li { margin-top: 9px; font-size: 10px; }
 .footer-links a:hover, .footer-contact a:hover { color: #e4bc9f; }
 .footer-contact { display: flex; align-items: flex-start; gap: 12px; font-size: 10px; margin-top: 18px; }
@@ -352,8 +384,7 @@ h2 em { color: var(--rust); font-weight: 400; }
   .brand-caption { font-size: 6px; }
   .brand-icon { width: 43px; height: 41px; }
   .brand { gap: 9px; }
-  .site-header .brand-name { font-size: 24px; }
-  .site-header .brand-caption { font-size: 5px; }
+  .header-brand { width: 132px; }
   .header-cta { display: none; }
   .hero.cinematic-hero { height: 100svh; min-height: 800px; max-height: 950px; }
   .cinematic-hero .hero-content { top: 21%; padding-right: 0; }
