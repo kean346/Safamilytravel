@@ -69,13 +69,15 @@ test("all five routes reveal the correct regions and complete property counts", 
 
 test("travel options support keyboard selection", async ({ page }) => {
   const selfDrive = page.getByRole("tab", { name: "Self-drive" });
+  await expect(page.getByRole("tab", { name: "Bespoke trips" })).toHaveAttribute("aria-selected", "true");
   await selfDrive.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Fly-in safaris" })).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("Let the adventure take flight.");
+  await expect(page.getByRole("tabpanel")).toContainText("Spend less time travelling and more time in the wilderness.");
+  await expect(page.getByRole("tabpanel").getByRole("img")).toHaveAttribute("alt", "Light aircraft parked below the Kammannasie Mountains at sunrise");
   await page.keyboard.press("End");
   await expect(page.getByRole("tab", { name: "Bespoke trips" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toContainText("No two families. No two journeys.");
+  await expect(page.getByRole("tabpanel")).toContainText("Make the journey your own, from the first stop to the last.");
   await page.keyboard.press("Home");
   await expect(selfDrive).toHaveAttribute("aria-selected", "true");
 });

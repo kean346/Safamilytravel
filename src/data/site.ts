@@ -16,34 +16,42 @@ export const travelOptions = [
   {
     id: "self-drive",
     title: "Self-drive",
-    eyebrow: "Your pace. Your adventure.",
-    description: "Take the scenic route. We shape the journey and handpick the stays, leaving you free to stop, explore and linger a little longer.",
-    detail: "An independently paced itinerary, thoughtfully planned around your family.",
-    icon: "car",
+    description: "Take the scenic route, with handpicked stays along the way.",
+    // Jonas Stolle: https://unsplash.com/photos/a-car-driving-down-a-winding-mountain-road-DgPv3A3ODVM
+    image: {
+      src: "/images/travel-options/self-drive.webp",
+      alt: "A car rounds a bend on Chapman’s Peak Drive",
+    },
   },
   {
     id: "fly-in",
     title: "Fly-in safaris",
-    eyebrow: "Less travelling. More discovering.",
-    description: "Trade the long drive for a new perspective. Let us plan a fly-in safari that brings your family closer to the wilderness.",
-    detail: "Flight and transfer options tailored to your chosen lodges and travel dates.",
-    icon: "plane",
+    description: "Spend less time travelling and more time in the wilderness.",
+    // Jared Watney: https://unsplash.com/photos/white-and-blue-boat-on-beach-during-daytime-GSMt0Jlsn-s
+    image: {
+      src: "/images/travel-options/fly-in.webp",
+      alt: "Light aircraft parked below the Kammannasie Mountains at sunrise",
+    },
   },
   {
     id: "guided",
     title: "Guided tours",
-    eyebrow: "A little local knowledge goes a long way.",
-    description: "See beyond the guidebook with a thoughtfully guided journey. Discover the landscapes, stories and small moments that make a place unforgettable.",
-    detail: "Expert-led experiences, with time to be curious and room to be spontaneous.",
-    icon: "compass",
+    description: "Discover the landscapes and stories with someone who knows them well.",
+    // Gilley Aguilar: https://unsplash.com/photos/people-on-a-safari-game-drive-at-sunset-09vynThd8EI
+    image: {
+      src: "/images/travel-options/guided.webp",
+      alt: "Guests looking through binoculars from a safari vehicle in Madikwe",
+    },
   },
   {
     id: "bespoke",
     title: "Bespoke trips",
-    eyebrow: "Entirely, wonderfully yours.",
-    description: "A first safari, a milestone celebration or three generations together. Tell us what matters, and we’ll build a journey around it.",
-    detail: "A personal itinerary shaped around your interests, ages and wish list.",
-    icon: "sparkles",
+    description: "Make the journey your own, from the first stop to the last.",
+    // Tayla Brand: https://unsplash.com/photos/a-group-of-people-sitting-on-top-of-a-sandy-beach-sZdVWNU-e-o
+    image: {
+      src: "/images/travel-options/bespoke.webp",
+      alt: "Friends watching the sun set from the dunes at Sardinia Bay",
+    },
   },
 ] as const;
 
