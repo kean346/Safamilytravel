@@ -1,6 +1,6 @@
 export const site = {
   name: "SA Family Travel",
-  url: "https://safamilytravel.co",
+  url: "https://safamilytravel.vercel.app",
   tagline: "Welcome to SA family travel where your family's dreams are made reality",
   phone: ["+27 78 444 4949", "+27 73 140 0341"],
   emails: ["jay@safamilytravel.com", "marketing@safamilytravel.com"],
@@ -17,10 +17,10 @@ export const travelOptions = [
     id: "self-drive",
     title: "Self-drive",
     description: "Take the scenic route, with handpicked stays along the way.",
-    // Jonas Stolle: https://unsplash.com/photos/a-car-driving-down-a-winding-mountain-road-DgPv3A3ODVM
+    // Kelley Jean Main: https://unsplash.com/photos/a-jeep-driving-down-a-dirt-road-at-sunset-TP6ofGxydm4
     image: {
-      src: "/images/travel-options/self-drive.webp",
-      alt: "A car rounds a bend on Chapman’s Peak Drive",
+      name: "self-drive-mjejane",
+      alt: "A 4×4 kicks up dust on Mjejane Main Road at sunset",
     },
   },
   {
@@ -29,7 +29,7 @@ export const travelOptions = [
     description: "Spend less time travelling and more time in the wilderness.",
     // Jared Watney: https://unsplash.com/photos/white-and-blue-boat-on-beach-during-daytime-GSMt0Jlsn-s
     image: {
-      src: "/images/travel-options/fly-in.webp",
+      name: "fly-in",
       alt: "Light aircraft parked below the Kammannasie Mountains at sunrise",
     },
   },
@@ -39,7 +39,7 @@ export const travelOptions = [
     description: "Discover the landscapes and stories with someone who knows them well.",
     // Gilley Aguilar: https://unsplash.com/photos/people-on-a-safari-game-drive-at-sunset-09vynThd8EI
     image: {
-      src: "/images/travel-options/guided.webp",
+      name: "guided",
       alt: "Guests looking through binoculars from a safari vehicle in Madikwe",
     },
   },
@@ -49,7 +49,7 @@ export const travelOptions = [
     description: "Make the journey your own, from the first stop to the last.",
     // Tayla Brand: https://unsplash.com/photos/a-group-of-people-sitting-on-top-of-a-sandy-beach-sZdVWNU-e-o
     image: {
-      src: "/images/travel-options/bespoke.webp",
+      name: "bespoke",
       alt: "Friends watching the sun set from the dunes at Sardinia Bay",
     },
   },

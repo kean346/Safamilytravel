@@ -105,5 +105,5 @@ Direct submission requires a separate server-side email integration, secure prov
 - Provide street address, Facebook and TikTok links if they should appear. The footer currently uses the approved Pretoria city location and Instagram handle.
 - Connect a newsletter provider before collecting subscriptions. The current footer states that the newsletter is coming soon and offers Instagram instead.
 - Review the Home Page before implementing About, Contact or the full destinations explorer.
-- Review metadata and switch `robots` to indexing only when the public site is approved. This development version uses `noindex, nofollow`.
+- Production builds publish the homepage in the sitemap. Development and Vercel preview deployments use `noindex, nofollow`. Set `SITE_URL` when a custom production domain is ready.
 - Verify the latest Vercel deployment reaches Ready and serves the production domain; the previews above show the locally tested Home Page.

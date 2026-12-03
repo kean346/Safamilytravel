@@ -41,7 +41,7 @@ export function EnquiryForm() {
 
   const text = draft ? `SA Family Travel enquiry\n\nName: ${draft.name}\nEmail: ${draft.email}\nJourney: ${draft.route}\nTravel dates: ${draft.dates}\nTravellers: ${draft.travellers}\n\n${draft.message}` : "";
 
-  return <form className="enquiry-form" onSubmit={submit} onChange={() => { setDraft(null); setCopyState("idle"); }}>
+  return <form className="enquiry-form" method="post" onSubmit={submit} onChange={() => { setDraft(null); setCopyState("idle"); }}>
     <div className="form-heading"><span className="eyebrow">Your next chapter starts here</span><span className="form-required">* Required</span></div>
     <div className="form-grid">
       <label>Your name *<input autoComplete="name" name="name" placeholder="First and last name" required maxLength={100} pattern=".*\S.*" /></label>

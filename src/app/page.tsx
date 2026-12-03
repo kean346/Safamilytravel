@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, Binoculars, Compass, Heart, MapPin, Quote, Sun } from "lucide-react";
 import { Header } from "@/components/header";
@@ -9,9 +11,29 @@ import { EnquiryForm } from "@/components/enquiry-form";
 import { EditorialOpening } from "@/components/editorial-opening";
 import { LightUpStatement } from "@/components/light-up-statement";
 import { site } from "@/data/site";
+import { homeDescription, homeStructuredData, homeTitle, homeUrl, socialImage } from "@/lib/seo";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  alternates: { canonical: homeUrl },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: homeUrl,
+    siteName: site.name,
+    locale: "en_ZA",
+    type: "website",
+    images: [socialImage],
+  },
+  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: [socialImage] },
+};
+
+export default async function Home() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return <><Header /><main id="main-content">
+    <script type="application/ld+json" nonce={nonce}>{JSON.stringify(homeStructuredData).replace(/</g, "\\u003c")}</script>
     <EditorialOpening />
 
     <section className="options-section section" id="travel-options" aria-labelledby="options-title">
